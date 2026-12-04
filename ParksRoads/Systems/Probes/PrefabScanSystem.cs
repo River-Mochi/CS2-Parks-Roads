@@ -49,7 +49,7 @@ namespace ParksRoads
             }
 
             Game.SceneFlow.GameManager gm = Game.SceneFlow.GameManager.instance;
-            if (gm == null || !gm.gameMode.IsGame())
+            if (gm == null || !Game.GameModeExtensions.IsGame(gm.gameMode))
             {
                 PrefabScanState.MarkFailed(PrefabScanState.FailCode.NoCityLoaded, null);
                 Enabled = false;
