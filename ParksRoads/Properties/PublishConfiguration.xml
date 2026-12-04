@@ -39,6 +39,7 @@ Each feature is optional. **100% = normal game default.**
 
 ### Compatibility
 - Snowy Roads mod: Snow visuals still work at 0%, but snowplow clearing may be limited when road maintenance dispatches are reduced, suggest 5% or higher on lane wear slider.
+- Game 1.7.0 leisure districts: the new **Maintenance Budget** district policy changes when parks inside a leisure district request maintenance. It works alongside this mod, both apply.
 - Some park and road features were originally in [All Transit + Trucks mod](https://mods.paradoxplaza.com/mods/138390/Windows). This standalone mod keeps them separate and simple.
 
 ### Languages
@@ -63,6 +64,7 @@ tags: road maintenance, slow road speed, reduce damaged roads, no road wear.
 - **轻量高效：** 不增加城市内 UI 负担；设置应用后即休眠。
 - **安全兼容：** 本模组可随时卸载，使用游戏原生机制，无 Harmony 补丁，降低游戏更新后的兼容风险。
 - **Snowy Roads（积雪道路）：** 0% 仍显示积雪，但除雪车可能不出动。建议 **5% 或以上**（不保证派车）。
+- **游乐区（1.7.0 新增）：** 新的「维护预算」区域政策会改变游乐区内公园请求维护的时机。与本模组同时生效，互不冲突。
 - **详细说明：** 游戏选项中悬停任意设置，查看右侧第三栏。
 
 👍 喜欢请点右上角的赞！无需捐款。欢迎通过 [Discord](https://discord.gg/gwXgvtyhjc) 或 [GitHub](https://github.com/River-Mochi/CS2-Parks-Roads) 反馈，也欢迎提交 PR（GPL-3.0）。
