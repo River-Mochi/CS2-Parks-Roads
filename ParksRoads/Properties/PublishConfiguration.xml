@@ -88,6 +88,7 @@ tags: road maintenance, slow road speed, reduce damaged roads, no road wear.
 <!-- Change log for new version. Single line or multi line. Supports minimal markdown subset -->
 <ChangeLog>
 - Updated for game version 1.7.0
+- Minor refactor
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
