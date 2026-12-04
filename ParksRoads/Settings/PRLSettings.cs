@@ -74,7 +74,7 @@ namespace ParksRoads
             "https://mods.paradoxplaza.com/authors/River-mochi/cities_skylines_2?games=cities_skylines_2&orderBy=desc&sortBy=best&time=alltime";
 
         private const string UrlDiscord =
-            "https://discord.gg/HTav7ARPs2";
+            "https://discord.gg/gwXgvtyhjc";
 
         public PRLSettings(IMod mod)
             : base(mod)
