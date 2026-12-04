@@ -9,43 +9,53 @@
 <!--LongDescription Value="This is a long description" /-->
 <LongDescription>
 # 🛻🏕️🛣️
+
 ## Parks, Roads + Lane Wear
+
 Control park maintenance, road repair trucks, and the rate of road wear.
 
-**调整公园维护、道路维修车辆和道路磨损速度。** 🇨🇳 简体中文 ↓
+调整公园维护、道路维修车辆和道路磨损速度。 🇨🇳 简体中文 ↓
 
 ### Adjust
 
 - **Park maintenance:** depot fleet size, work capacity, and work rate.
 - **Road maintenance:** depot fleet size, work capacity, and repair rate.
-- **Lane wear:** roads deteriorate slower or faster. 0% stops road wear and recalls unneeded repair trucks. Damaged roads make vehicles drive slower. Trucks still clear accidents normally.
+- **Lane wear:** set roads to deteriorate slower or faster. Damaged roads make vehicles drive slower.
+  - **0%:** Stops all road wear, clears existing damage, and recalls unneeded repair trucks.
+  - **100%:** Vanilla game default.
+  - **Above 100%:** Faster road damage.
+  - Accidents are still handled normally by repair trucks.
 
 Each feature is optional. **100% = normal game default.**
 
-
 ## Good to know
+
 - **Lightweight:** no in-city UI bloat.
 - **Set it and forget it.** Settings apply once, then the mod sleeps.
 - Safe to remove anytime. All vanilla, no Harmony patches means more reliable on game patch days.
 - See the in-game Options tooltips for details (hover any row, see 3rd panel, right side).
+- Many surface assets exist that can still be used to make roads look worn or cracked with many texture choices.
 
 ## Support and Feedback
-*   Support by clicking Like 👍 (top right), no donations requested, just a free like.
-*   For feedback, use the [Discord](https://discord.gg/gwXgvtyhjc) | [Github](https://github.com/River-Mochi/CS2-Parks-Roads) links on this page. PRs are welcome, GPL-3.0 license.
+
+- Support by clicking Like 👍 (top right), no donations requested, just a free like.
+- For feedback, use the [Discord](https://discord.gg/gwXgvtyhjc) | [Github](https://github.com/River-Mochi/CS2-Parks-Roads) links on this page. PRs are welcome, GPL-3.0 license.
 
 ## Credits
+
 - River-Mochi — mod author
 - Thumbnail photo by [nps.gov Yellowstone Park Renovation](https://www.nps.gov/yell/getinvolved/planning.htm)
 
 ### Compatibility
-- Snowy Roads mod: Snow visuals still work at 0%, but snowplow clearing may be limited when road maintenance dispatches are reduced, suggest 5% or higher on lane wear slider.
+
+- Avoid other road wear mods to prevent conflicts.
+- Snowy Roads mod: Snow visuals still work at 0%, but snowplow clearing is limited when truck dispatches are reduced. If you want to see more snowplows, try setting lane wear above 50% and increasing the road maintenance depot fleet size. When it's snowing, all repair trucks convert to snow trucks.
 - Game 1.7.0 leisure districts: the new **Maintenance Budget** district policy changes when parks inside a leisure district request maintenance. It works alongside this mod, both apply.
 - Some park and road features were originally in [All Transit + Trucks mod](https://mods.paradoxplaza.com/mods/138390/Windows). This standalone mod keeps them separate and simple.
 
 ### Languages
-English, Français, Deutsch, Español, Italiano, Polski, Português (Brasil), Português (Portugal), Nederlands, Türkçe, ไทย, Українська, 한국어, 日本語, 简体中文, 繁體中文, Tiếng Việt
 
-tags: road maintenance, slow road speed, reduce damaged roads, no road wear.
+English, Français, Deutsch, Español, Italiano, Polski, Português (Brasil), Português (Portugal), Nederlands, Türkçe, ไทย, Українська, 한국어, 日本語, 简体中文, 繁體中文, Tiếng Việt
 
 ┌───────────────────────────────────────────────┐
 
@@ -55,7 +65,11 @@ tags: road maintenance, slow road speed, reduce damaged roads, no road wear.
 
 - **公园维护：** 调整车库车辆上限、工作量和工作速度。
 - **道路维护：** 调整车库车辆上限、工作量和维修速度。
-- **道路磨损：** 调整磨损速度。**0% 停止磨损并召回不必要的维修车。** 道路损坏会使车辆减速，任何磨损设置下都能正常处理事故。
+- **道路磨损：** 调整磨损速度。道路损坏会使车辆减速。
+  - **0%：** 停止磨损，清除现有道路损坏，并召回不必要的维修车。
+  - **100%：** 游戏默认值。
+  - **高于 100%：** 加快道路损坏速度。
+  - 任何磨损设置下，维修车仍能正常处理事故。
 
 功能可独立设置，**100% = 游戏默认值**。
 
@@ -63,11 +77,19 @@ tags: road maintenance, slow road speed, reduce damaged roads, no road wear.
 
 - **轻量高效：** 不增加城市内 UI 负担；设置应用后即休眠。
 - **安全兼容：** 本模组可随时卸载，使用游戏原生机制，无 Harmony 补丁，降低游戏更新后的兼容风险。
-- **Snowy Roads（积雪道路）：** 0% 仍显示积雪，但除雪车可能不出动。建议 **5% 或以上**（不保证派车）。
-- **游乐区（1.7.0 新增）：** 新的「维护预算」区域政策会改变游乐区内公园请求维护的时机。与本模组同时生效，互不冲突。
 - **详细说明：** 游戏选项中悬停任意设置，查看右侧第三栏。
+- 即使关闭道路磨损，也可以使用各种地表素材，让道路呈现磨损或裂纹效果。
+
+### 兼容性
+
+- 为避免冲突，请勿同时使用其他修改道路磨损的模组。
+- **Snowy Roads（积雪道路）：** 0% 仍显示积雪，但维修车出动减少时，除雪作业也会受到限制。想看到更多除雪车，建议将道路磨损设为 **50% 以上**，并提高道路维修车库的车辆上限。下雪时，所有道路维修车都会转换为除雪车。
+- **游乐区（1.7.0 新增）：** 新的「维护预算」区域政策会改变游乐区内公园请求维护的时机。与本模组同时生效，互不冲突。
+- 部分公园与道路功能最初来自 [All Transit + Trucks 模组](https://mods.paradoxplaza.com/mods/138390/Windows)。现在独立成模组，使用更简单。
 
 👍 喜欢请点右上角的赞！无需捐款。欢迎通过 [Discord](https://discord.gg/gwXgvtyhjc) 或 [GitHub](https://github.com/River-Mochi/CS2-Parks-Roads) 反馈，也欢迎提交 PR（GPL-3.0）。
+
+tags: road maintenance, slow road speed, reduce damaged roads, no road wear.
 
 </LongDescription>
 <!--Thumbnail-->
