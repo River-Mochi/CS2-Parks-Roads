@@ -15,14 +15,8 @@
 
 namespace ParksRoads
 {
-    using CS2Shared.RiverMochi;
-    using Colossal.PSI.Environment;
     using Game;
     using Game.Prefabs;
-    using Game.SceneFlow;
-    using System;
-    using System.Diagnostics;
-    using System.IO;
     using System.Text;
     using Unity.Entities;
 
@@ -54,7 +48,7 @@ namespace ParksRoads
                 return;
             }
 
-            GameManager gm = GameManager.instance;
+            Game.SceneFlow.GameManager gm = Game.SceneFlow.GameManager.instance;
             if (gm == null || !gm.gameMode.IsGame())
             {
                 PrefabScanState.MarkFailed(PrefabScanState.FailCode.NoCityLoaded, null);
@@ -64,7 +58,7 @@ namespace ParksRoads
 
             PrefabScanState.MarkRunning();
 
-            Stopwatch sw = Stopwatch.StartNew();
+            System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
 
             int laneTotal = 0;
             int maintenanceVehicleTotal = 0;
@@ -85,7 +79,7 @@ namespace ParksRoads
 
                 // Header
                 Append($"Prefab Scan Report for: {Mod.ModName} {Mod.ModVersion}");
-                Append($"Timestamp (local): {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+                Append($"Timestamp (local): {System.DateTime.Now:yyyy-MM-dd HH:mm:ss}");
                 Append("");
                 Append("Scope: Parks maintenance, road maintenance / road repair, lane wear / road damage.");
                 Append("");
@@ -313,25 +307,25 @@ namespace ParksRoads
                 }
 
                 string reportPath = GetReportPathLocal();
-                string dir = Path.GetDirectoryName(reportPath) ?? string.Empty;
+                string dir = System.IO.Path.GetDirectoryName(reportPath) ?? string.Empty;
                 if (dir.Length > 0)
                 {
-                    Directory.CreateDirectory(dir);
+                    System.IO.Directory.CreateDirectory(dir);
                 }
 
-                File.WriteAllText(reportPath, sb.ToString(), Encoding.UTF8);
+                System.IO.File.WriteAllText(reportPath, sb.ToString(), System.Text.Encoding.UTF8);
 
                 sw.Stop();
 
                 PrefabScanState.MarkDone(sw.Elapsed, reportPath);
 
-                LogUtils.Info(Mod.s_Log, () => $"{Mod.ModTag} Prefab scan done in {sw.Elapsed.TotalSeconds:0.0}s. Report: {reportPath}");
+                CS2Shared.RiverMochi.LogUtils.Info(Mod.s_Log, () => $"{Mod.ModTag} Prefab scan done in {sw.Elapsed.TotalSeconds:0.0}s. Report: {reportPath}");
             }
-            catch (Exception ex)
+            catch (System.Exception ex)
             {
                 sw.Stop();
                 PrefabScanState.MarkFailed(PrefabScanState.FailCode.Exception, $"{ex.GetType().Name}: {ex.Message}");
-                LogUtils.Warn(Mod.s_Log, () => $"{Mod.ModTag} Prefab scan failed: {ex.GetType().Name}: {ex.Message}");
+                CS2Shared.RiverMochi.LogUtils.Warn(Mod.s_Log, () => $"{Mod.ModTag} Prefab scan failed: {ex.GetType().Name}: {ex.Message}");
             }
 
             Enabled = false;
@@ -371,7 +365,11 @@ namespace ParksRoads
 
         private static string GetReportPathLocal()
         {
-            return Path.Combine(EnvPath.kUserDataPath, "ModsData", Mod.ModId, "ScanReport-ParksRoads.txt");
+            return System.IO.Path.Combine(
+                Colossal.PSI.Environment.EnvPath.kUserDataPath,
+                "ModsData",
+                Mod.ModId,
+                "ScanReport-ParksRoads.txt");
         }
     }
 }
