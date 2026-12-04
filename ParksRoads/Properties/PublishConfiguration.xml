@@ -78,18 +78,14 @@ tags: road maintenance, slow road speed, reduce damaged roads, no road wear.
 <Tag Value="Code Mod" />
 <!--Link to the forum post where the mod can be discussed-->
 <!--Version of the mod-->
-<ModVersion Value="1.1.0" />
+<ModVersion Value="1.1.1" />
 <!--Recommended version of the base game to use the mod-->
-<GameVersion Value="1.6.*" />
+<GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
 <Dependency Id="" />
 <!-- Change log for new version. Single line or multi line. Supports minimal markdown subset -->
 <ChangeLog>
-- Player request filled: reduced slider from 5% limit to 0% option to allow no wear.
-- Auto recalls trucks assigned to obsolete road repairs, reducing unnecessary traffic.
-- Accident response not affected.
-- Suggest setting road wear to at least 5% or more if using the Snowy Roads mod.
-- updated all translations for tooltips.
+- Updated for game version 1.7.0
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
