@@ -198,6 +198,11 @@ namespace ParksRoads
                 Append("");
 
                 // Maintenance vehicles
+                // Game 1.7.0 gates depot spawning on vehicle size class.
+                // Read it through a lookup instead of the query so malformed
+                // prefabs stay listed in the report.
+                ComponentLookup<CarData> carDataLookup = SystemAPI.GetComponentLookup<CarData>(true);
+
                 Append("== Maintenance vehicle prefabs ==");
                 int maintenanceVehicleListed = 0;
 
@@ -230,11 +235,16 @@ namespace ParksRoads
                         vanillaRate = baseVehicle.m_MaintenanceRate;
                     }
 
+                    string vehicleSizeClass = carDataLookup.TryGetComponent(e, out CarData car)
+                        ? car.m_SizeClass.ToString()
+                        : "MISSING";
+
                     Append(
                         $"- {NameOf(e)} ({e.Index}:{e.Version}) " +
-                        $"Type={mv.m_MaintenanceType} " +
+                        $"SizeClass={vehicleSizeClass} " +
                         $"VanillaCap={vanillaCapacity} CurCap={mv.m_MaintenanceCapacity} " +
-                        $"VanillaRate={vanillaRate} CurRate={mv.m_MaintenanceRate}");
+                        $"VanillaRate={vanillaRate} CurRate={mv.m_MaintenanceRate} " +
+                        $"Type={mv.m_MaintenanceType}");
 
                     maintenanceVehicleListed++;
                 }
@@ -249,6 +259,7 @@ namespace ParksRoads
 
                 // Maintenance depots
                 Append("== Maintenance depot prefabs ==");
+                Append("A depot only spawns vehicles whose SizeClass matches the depot's SizeClass (game 1.7.0+).");
                 int maintenanceDepotListed = 0;
 
                 foreach ((RefRO<MaintenanceDepotData> depotRef, Entity e) in SystemAPI
@@ -280,8 +291,9 @@ namespace ParksRoads
 
                     Append(
                         $"- {NameOf(e)} ({e.Index}:{e.Version}) " +
-                        $"Type={depot.m_MaintenanceType} " +
-                        $"VanillaVehicles={vanillaVehicles} CurVehicles={depot.m_VehicleCapacity}");
+                        $"SizeClass={depot.m_VehicleSizeClass} " +
+                        $"VanillaVehicles={vanillaVehicles} CurVehicles={depot.m_VehicleCapacity} " +
+                        $"Type={depot.m_MaintenanceType}");
 
                     maintenanceDepotListed++;
                 }
